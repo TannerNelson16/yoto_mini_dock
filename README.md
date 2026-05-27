@@ -1,40 +1,45 @@
-# Smart Yoto Dock Firmware
+# 🧸 Smart Yoto Mini Dock MicroPython Firmware
 
-Python firmware for a custom smart Yoto Dock, integrating ST7789 display controllers, system variables trackers, and hardware inputs.
-
----
-
-## 🚀 Key Features
-* Tailored custom software architecture optimized for NelsonServer.
-* Robust configuration models with clean environment variable fallback systems.
-* Seamless integration with self-hosted bare repository networks and off-site cloud backups.
+MicroPython firmware driving a custom 3D-printed smart docking station for the Yoto Mini audio player. Combines white-noise generation, a WS2812B NeoPixel night light, an ST7789 clock screen, and an offline web control interface.
 
 ---
 
-## 🛠️ Technology Stack
-* **Core**: MicroPython / Python, ST7789 display libraries, Hardware GPIO controllers
-* **Environment**: Linux Server deployment compatibility.
+## 🔬 Core Features & Architecture
+### 🔌 Display & Hardware Driver Details
+* **ST7789 SPI Screen Core**: Renders clean diagnostic clocks and parameters, styled with high-contrast custom pixel fonts (`vga1_16x32.py`).
+* **I2S DAC White-Noise Synthesizer**: Connects directly to a **MAX98357A I2S amplifier** to generate soothing white-noise audio streams.
+* **WS2812B NeoPixel Animations**: Drives custom night-light color settings (warm, cool, rainbow, flashes) over a WS2812B ring.
+* **Smart Double-Action Button**: Momentary button that toggles lights on a short press and sound playbacks on a long press.
 
 ---
 
-## 📦 Local Installation & Setup
-
-1. Flash MicroPython onto your ESP32 controller.
-2. Upload `main.py`, `st7789.py`, and display scripts to the board using Thonny or ampy.
+## 🛠️ Technology Stack & Environment
+* **Core Technologies**: MicroPython (ESP32), ST7789 SPI driver, MAX98357A I2S DAC, WS2812B Night Light, Web UI
+* **Deployment Workspace**: NelsonServer private self-hosted infrastructure.
 
 ---
 
-## 📡 NelsonServer Dual-Push Deployment Configuration
+## 📦 Setup & Local Installation
+1. Flash standard MicroPython to your ESP32 controller.
+2. Configure your local Wi-Fi credentials in `main.py`:
+   * `WIFI_SSID` & `WIFI_PASS`
+   * Adjust `TZ_OFFSET` (MST = `-7 * 3600`)
+3. Upload `main.py`, `st7789.py`, `vga1_16x32.py`, and other assets to the ESP32 using Thonny or ampy.
+4. Access the offline controller UI by visiting the device's assigned local IP address.
 
-This repository is configured with **automatic local & cloud synchronization**! 
+---
 
-* **Local bare repository**: `/srv/git/yoto_dock.git`
-* **GitHub remote**: `git@github.com:TannerNelson16/yoto_dock.git`
+## 📡 NelsonServer Dual-Push Configuration
 
-### Secure Dual-Push
-Whenever you run `git push origin`, it instantly and securely uploads your commits to **both** your local private bare repository on NelsonServer and your off-site GitHub account in a single step!
+This repository is permanently configured with a dual-remote pipeline:
+* **Local Bare Server Repository**: `/srv/git/yoto_mini_dock.git`
+* **GitHub Repository**: `git@github.com:TannerNelson16/yoto_mini_dock.git`
 
+### Unified Push
+Whenever you make commits, a single:
 ```bash
 git push origin main
 ```
-*Your secrets, `.env` config credentials, and local databases are protected locally in your `.gitignore` shield, ensuring only clean source code reaches GitHub.*
+instantly synchronizes your codebase with **both** your local private server and your GitHub account at the same time!
+
+*All private configuration credentials (`.env`), databases, and large media files are completely isolated locally via `.gitignore` shields, ensuring only pristine source code reaches GitHub.*
